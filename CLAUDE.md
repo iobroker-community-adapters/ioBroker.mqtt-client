@@ -42,6 +42,8 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 `src/lib/adapter-config.d.ts` is hand-maintained and must be kept in sync with `native` in `io-package.json` **and** with `admin/jsonConfig.json` — nothing generates it. `native` contains keys that have no field in `jsonConfig.json`: `reconnectPeriod` and the defaults of the per-object settings (`enabled` … `setAck`, of which only `qos`/`subQos` are read).
 
+`common.declareUsedResources` is `false`: `native.port` is the port of the broker the adapter connects to, not one it listens on, so js-controller 8 must not list it in its used resources registry (`system.host.<host>.usedResources.tcpPort`).
+
 ### Startup
 
 `onReady()` requests the `system/custom` view and **at the same time** subscribes to all foreign objects (`subscribeForeignObjects('*')`). `startClient()` loads every object whose custom settings are enabled, normalizes them with `checkSettings()`, fills the caches and then calls `mqtt.connect()`. The URL only contains protocol, host and port; user name, password and client ID are passed as options — mqtt.js parses the URL with `url.parse`, so credentials in the URL break on `%` or `:` and override the options (#200). On every broker `connect` event all cached topics are (re)subscribed and the on-connect message is published.

@@ -159,6 +159,7 @@
     "messagebox": true,
     "supportCustoms": true,
     "supportStopInstance": true,
+    "declareUsedResources": false,
     "preserveSettings": "custom",
     "dependencies": [
       {
