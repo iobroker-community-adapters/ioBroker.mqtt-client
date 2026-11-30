@@ -113,7 +113,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.1.2 (2026-11-30)
 * (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
 
 ### 4.1.1 (2026-11-30)
@@ -143,12 +143,6 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 
 ### 3.0.0 (2025-01-24)
 * (@klein0r) Breaking change: Underscores are not replaced by spaces in the corresponding topic anymore
-
-### 2.1.0 (2024-11-12)
-* (mcm1957) Adapter requires node.js 20 now.
-* (mcm1957) Adapter requires js-controller 5.0.19 and admin 6.17.14 now.
-* (simatec) Adapter changed to meet Responsive Design rules.
-* (mcm1957) Dependencies have been updated.
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

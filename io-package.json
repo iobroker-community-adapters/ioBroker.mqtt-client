@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "mqtt-client",
-    "version": "4.1.1",
+    "version": "4.1.2",
     "news": {
+      "4.1.2": {
+        "en": "Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)",
+        "de": "Version 4.1.1 wurde nicht veröffentlicht, da die Integrationstests mit JS-Controller 8 versagten. Diese Version hat Änderungen (`@iobroker /testing` 6.3.4)",
+        "ru": "Версия 4.1.1 не была опубликована из-за неудачных интеграционных тестов js-controller 8. Эта версия содержит изменения (`@iobroker /testing` 6.3.4)",
+        "pt": "A versão 4.1.1 não foi publicada porque o teste de integração falhou com o js-controller 8. Esta versão contém mudanças (`@iobroker /testing` 6.3.4)",
+        "nl": "Versie 4.1.1 is niet gepubliceerd omdat de integratietests met js-controller 8 zijn mislukt. Deze versie bevat de wijzigingen (`@iobroker /testing` 6.3.4)",
+        "fr": "La version 4.1.1 n'a pas été publiée car ses tests d'intégration ont échoué avec js-controller 8. Cette version inclut ses modifications (@iobroker /testing `6.3.4)",
+        "it": "La versione 4.1.1 non è stata pubblicata perché i test sono falliti con js-controller 8. Questa versione è modificata (`@iobroker /testing` 6.3.4)",
+        "es": "La versión 4.1.1 no se publicó porque sus pruebas de integración fallaron con js-controller 8. Esta versión contiene sus cambios (`@iobroker /testing` 6.3.4)",
+        "pl": "Wersja 4.1.1 nie została opublikowana, ponieważ jego testy integracyjne zawiodły z kontrolerem js-8. Ta wersja zawiera swoje zmiany (`@iobroker /testing` 6.3.4)",
+        "uk": "Версія 4.1.1 не була опублікована, оскільки її інтеграційні тести провалилися з js-контролером 8. Ця версія містить свої зміни (`@iobroker /testing` 6.3.4)",
+        "zh-cn": "版本 4.1.1 未发布，因为其集成测试在 js-controller 8 中失败。此版本包含其更改（`@iobroker /testing` 6.3.4）"
+      },
       "4.1.1": {
         "en": "The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)",
         "de": "JS-Controller 8 listet den Broker-Port (`native.port`) nicht mehr als Instanz-Port auf (`common.declareUsedResources: false`)",
@@ -80,19 +93,6 @@
         "pl": "Dodano brakujące informacje w oknie konfiguracji\nPoprawiony typ konfiguracji portu w celu uniknięcia konfliktów",
         "uk": "Додано відсутні дані в діалоговому вікні конфігурації\nВиправлено тип конфігурації порту, щоб уникнути конфліктів",
         "zh-cn": "在配置对话框中添加缺失的信息\n避免冲突的固定类型端口配置"
-      },
-      "2.0.0": {
-        "en": "(klein0r) Password is now encrypted - you have to re-renter your password in instance settings!\n(klein0r) Use jsonConfig instead of materialize (for instance settings)",
-        "de": "(klein0r) Passwort ist jetzt verschlüsselt - Sie müssen Ihr Passwort in Instanzeinstellungen neugeben!\n(klein0r) Verwenden Sie jsonConfig anstelle von materialisieren (z.B. Einstellungen)",
-        "ru": "(klein0r) Пароль теперь зашифрован - вы должны повторно набрать свой пароль в настройках экземпляра!\n(клеин0р) Используйте jsonConfig вместо материализации (например, настройки)",
-        "pt": "(klein0r) A senha agora está criptografada - você tem que voltar a digitar sua senha em configurações de instância!\n(klein0r) Use jsonConfig em vez de materializar (por exemplo, configurações)",
-        "nl": "(klein0r) Wachtwoord wordt nu versleuteld - u moet uw wachtwoord opnieuw verwisselen in instantie instellingen!\n(klein0r) jsonConfig gebruiken in plaats van materialiseren (bijvoorbeeld instellingen)",
-        "fr": "(klein0r) Le mot de passe est maintenant chiffré - vous devez re-louer votre mot de passe dans les paramètres d'instance!\n(klein0r) Utiliser jsonConfig au lieu de se matérialiser (par exemple paramètres)",
-        "it": "(klein0r) La password è ora crittografata - è necessario ripristinare la password nelle impostazioni delle istanze!\n(Klein0r) Utilizzare jsonConfig invece di materializzare (per esempio impostazioni)",
-        "es": "(klein0r) La contraseña está ahora encriptada - tiene que volver a introducir su contraseña en los ajustes de instancia!\n(klein0r) Utilice jsonConfig en lugar de materializar (por ejemplo, ajustes)",
-        "pl": "(klein0r) Hasło jest teraz zaszyfrowane - musisz ponownie wypożyczyć hasło na przykład w ustawieniach!\n(klein0r) Użyj jsonConfig zamiast materializować (na przykład ustawienia)",
-        "uk": "(klein0r) Пароль тепер зашифрований - ви повинні повторно опрацювати пароль в налаштуваннях екземпляра!\n(klein0r) Використовуйте jsonConfig замість матеріалізації (наприклад, налаштування)",
-        "zh-cn": "(klein0r) 密码现已加密 - 您必须在实例设置中重新租赁您的密码 !\n(鸣笛0r) 使用jsonConfig 代替实现( 例如设置)"
       }
     },
     "titleLang": {
