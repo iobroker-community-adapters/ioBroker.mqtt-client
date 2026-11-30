@@ -113,6 +113,9 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)
+
 ### 4.1.1 (2026-11-30)
 * (@GermanBluefox) The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 
