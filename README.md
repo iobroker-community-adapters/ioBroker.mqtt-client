@@ -113,7 +113,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 4.1.1 (2026-11-30)
 * (@GermanBluefox) The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 
 ### 4.1.0 (2026-09-15)
@@ -146,10 +146,6 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 * (mcm1957) Adapter requires js-controller 5.0.19 and admin 6.17.14 now.
 * (simatec) Adapter changed to meet Responsive Design rules.
 * (mcm1957) Dependencies have been updated.
-
-### 2.0.1 (2024-09-23)
-* (@klein0r) Added missing information in configuration dialog
-* (@klein0r) Fixed type of port configuration to avoid conflicts
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
