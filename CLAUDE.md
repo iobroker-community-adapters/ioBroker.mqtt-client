@@ -48,6 +48,8 @@ There is deliberately **no `prepare` script** — `npm ci`/`npm install` does no
 
 `onReady()` requests the `system/custom` view and **at the same time** subscribes to all foreign objects (`subscribeForeignObjects('*')`). `startClient()` loads every object whose custom settings are enabled, normalizes them with `checkSettings()`, fills the caches and then calls `mqtt.connect()`. The URL only contains protocol, host and port; user name, password and client ID are passed as options — mqtt.js parses the URL with `url.parse`, so credentials in the URL break on `%` or `:` and override the options (#200). On every broker `connect` event all cached topics are (re)subscribed and the on-connect message is published.
 
+If `config.credentialId` is set, `useCredential()` reads login and password from the central credential storage of the admin (`Credentials.getCredentials()` of adapter-core, admin "Settings -> Credentials") into `config.username`/`config.password` before `startClient()`. A credential that cannot be read or has no login/password is logged as error and the client is **not** started - there is no fallback to the (hidden) instance fields. `Credentials.subscribeCredentials()` restarts the instance when the credential is changed or deleted. The jsonConfig component `credential` exists since admin 7.9.0, hence `globalDependencies` admin >= 7.9.0 (#611).
+
 All runtime state lives in instance fields (`custom`, `subTopics`, `topic2id`, `addTopics`, `addedTopics`) — the JS version kept them in a module global that was shared between instances in compact mode.
 
 ### Per-object settings
@@ -101,7 +103,7 @@ There is currently no known legacy behaviour that is kept on purpose.
 ## Tests
 
 - `test/unitTopics.js` — `convertID2Topic()` / `convertTopic2ID()`.
-- `test/unitAdapter.js` — the adapter logic end to end without js-controller. `@iobroker/adapter-core` is replaced via `require.cache` by `test/lib/adapterMock.js`: objects and states live in memory, `objectChange`/`stateChange` are emitted like js-controller does, and log, `sendTo` and `terminate` are recorded (helpers start with `test`). The MQTT side is real: an `aedes` broker (`test/lib/testBroker.js`) and a second client that plays the remote side (`test/lib/testClient.js`). aedes does not support MQTT 5, so protocol version 5 is not covered.
+- `test/unitAdapter.js` — the adapter logic end to end without js-controller. `@iobroker/adapter-core` is replaced via `require.cache` by `test/lib/adapterMock.js`: objects and states live in memory, `objectChange`/`stateChange` are emitted like js-controller does, and log, `sendTo` and `terminate` are recorded (helpers start with `test`). The MQTT side is real: an `aedes` broker (`test/lib/testBroker.js`) and a second client that plays the remote side (`test/lib/testClient.js`). aedes does not support MQTT 5, so protocol version 5 is not covered. The mock exports the real `Credentials` module of adapter-core; credential objects are plain objects in `adapter.objects`, `decrypt()` strips the prefix `enc:`, `restart()` is counted in `testRestarts`.
 - Wait for conditions with `waitFor()` instead of fixed sleeps, and use unique topics per test — the broker keeps retained messages for the whole file.
 - `test/packageFiles.js` / `test/integrationAdapter.js` — `@iobroker/testing`; the integration test starts a real js-controller and aborts if one is already running on the machine.
 
