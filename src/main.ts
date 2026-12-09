@@ -1,4 +1,4 @@
-import { Adapter, type AdapterOptions } from '@iobroker/adapter-core';
+import { Adapter, Credentials, type AdapterOptions } from '@iobroker/adapter-core';
 import {
     connect,
     type IClientOptions,
@@ -45,6 +45,8 @@ class MqttClient extends Adapter {
     /** ioBroker ids whose state changes are subscribed */
     private readonly iobSubscribes: string[] = [];
     private adapterFinished = false;
+    /** stops watching the credential of `config.credentialId` */
+    private unsubscribeCredential: (() => Promise<void>) | null = null;
 
     public constructor(options: Partial<AdapterOptions> = {}) {
         super({
@@ -532,7 +534,10 @@ class MqttClient extends Adapter {
             await this.loadSplitStates();
         }
 
-        if (this.config.host) {
+        // a credential which cannot be read does not fall back to the hidden user name and password of the instance
+        const credentialOk = !this.config.credentialId || (await this.useCredential(this.config.credentialId));
+
+        if (this.config.host && credentialOk) {
             // not awaited: the object subscription below is requested at the same time as in the JS version
             this.startClient().catch(e => this.log.error(`Cannot start client: ${(e as Error).message}`));
         }
@@ -819,7 +824,41 @@ class MqttClient extends Adapter {
      *
      * @param callback
      */
+    /**
+     * Takes user name and password from the central credential storage of the admin ("Settings -> Credentials")
+     * instead of the instance configuration and restarts the instance when the credential is changed or deleted
+     *
+     * @param id ID of the credential, e.g. `system.credentials.broker`
+     * @returns false if the credential cannot be used - the error is logged
+     */
+    private async useCredential(id: string): Promise<boolean> {
+        try {
+            const credential = await Credentials.getCredentials<Credentials.LoginPasswordCredentials>(this, id);
+            this.unsubscribeCredential = await Credentials.subscribeCredentials(this, id, (_id, changed) => {
+                this.log.info(`The credential "${id}" was ${changed ? 'changed' : 'deleted'} - restarting`);
+                this.restart();
+            });
+            if (typeof credential.values.login !== 'string' || typeof credential.values.password !== 'string') {
+                this.log.error(
+                    `The credential "${id}" has no login and password. Select a credential with login and password`,
+                );
+                return false;
+            }
+            this.config.username = credential.values.login;
+            this.config.password = credential.values.password;
+            this.log.debug(`Using user name and password of the credential "${id}"`);
+            return true;
+        } catch (e) {
+            this.log.error(`Cannot read the credential "${id}": ${(e as Error).message.replace(/\.+$/, '')}`);
+            return false;
+        }
+    }
+
     private onUnload(callback: () => void): void {
+        if (this.unsubscribeCredential) {
+            this.unsubscribeCredential().catch(() => {});
+            this.unsubscribeCredential = null;
+        }
         try {
             this.finish(callback);
         } catch {

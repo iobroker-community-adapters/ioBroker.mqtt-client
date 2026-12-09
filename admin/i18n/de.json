@@ -1,4 +1,6 @@
 {
+    "credential": "Zugangsdaten",
+    "credential_help": "Login aus der zentralen Zugangsdatenverwaltung (Admin \"Einstellungen -> Zugangsdaten\"). Ist einer ausgewählt, werden Benutzername und Kennwort dieser Instanz nicht verwendet",
     "(without prefix)": "(ohne Präfix)",
     "Client ID": "Client ID",
     "Custom options": "Benutzerdefinierte Optionen",
