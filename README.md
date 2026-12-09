@@ -117,7 +117,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
-* (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`)
+* (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
 * (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
 
 ### 4.1.2 (2026-11-30)
