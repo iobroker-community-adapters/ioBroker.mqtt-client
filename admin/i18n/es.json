@@ -1,4 +1,6 @@
 {
+    "credential": "Credenciales",
+    "credential_help": "Inicio de sesión del almacén central de credenciales (admin \"Ajustes -> Credenciales\"). Si se selecciona uno, no se utilizan el nombre de usuario ni la contraseña de esta instancia",
     "(without prefix)": "(sin prefijo)",
     "Client ID": "Identificación del cliente",
     "Custom options": "Opciones personalizadas",

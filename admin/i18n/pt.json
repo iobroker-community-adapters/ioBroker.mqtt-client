@@ -1,4 +1,6 @@
 {
+    "credential": "Credenciais",
+    "credential_help": "Login do armazenamento central de credenciais (admin \"Configurações -> Credenciais\"). Se um for selecionado, o nome de usuário e a senha desta instância não são utilizados",
     "(without prefix)": "(sem prefixo)",
     "Client ID": "ID do Cliente",
     "Custom options": "Opções personalizadas",

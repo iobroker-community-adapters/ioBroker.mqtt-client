@@ -1,4 +1,6 @@
 {
+    "credential": "Dane uwierzytelniające",
+    "credential_help": "Login z centralnego magazynu danych uwierzytelniających (admin \"Ustawienia -> Dane uwierzytelniające\"). Jeśli zostanie wybrany, nazwa użytkownika i hasło tej instancji nie są używane",
     "(without prefix)": "(bez prefiksu)",
     "Client ID": "Identyfikator klienta",
     "Custom options": "Opcje niestandardowe",

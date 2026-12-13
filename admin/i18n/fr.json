@@ -1,4 +1,6 @@
 {
+    "credential": "Identifiants",
+    "credential_help": "Identifiant issu de la gestion centrale des identifiants (admin \"Paramètres -> Identifiants\"). S'il est sélectionné, le nom d'utilisateur et le mot de passe de cette instance ne sont pas utilisés",
     "(without prefix)": "(sans préfixe)",
     "Client ID": "identité du client",
     "Custom options": "Options personnalisées",
