@@ -33,7 +33,7 @@ For more details and for information how to disable the error reporting see [Sen
 ![Adapter](img/settings.png)
 
 ### credential
-User name and password of the broker can also come from the central credential storage of the admin (`Settings` -> `Credentials`): select a credential with login and password in the field "Credential". User name and password of the instance are then not used. The same credential can be used by several adapters, e.g. by the broker of the `mqtt` adapter and by this client. When the credential is changed or deleted, the instance restarts.
+User name and password of the broker can also come from the central credential storage of the admin (`Settings` -> `Credentials`): select a credential with login and password in the field "Credential". User name and password of the instance are then not used. The same credential can be used by several adapters, e.g. by the broker of the `mqtt` adapter and by this client. When the selected credential is changed, deleted or created later, the instance restarts.
 
 ### on connect topic and message
 The ```on connect message``` is published to the ```on connect topic``` every time the client connects or reconnects to the server.

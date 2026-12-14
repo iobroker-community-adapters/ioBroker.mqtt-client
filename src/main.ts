@@ -536,6 +536,10 @@ class MqttClient extends Adapter {
 
         // a credential which cannot be read does not fall back to the hidden user name and password of the instance
         const credentialOk = !this.config.credentialId || (await this.useCredential(this.config.credentialId));
+        if (this.adapterFinished) {
+            // unloaded while the credential was read
+            return;
+        }
 
         if (this.config.host && credentialOk) {
             // not awaited: the object subscription below is requested at the same time as in the JS version
@@ -820,24 +824,17 @@ class MqttClient extends Adapter {
     }
 
     /**
-     * Is called when the adapter shuts down - callback has to be called under any circumstances!
-     *
-     * @param callback
-     */
-    /**
      * Takes user name and password from the central credential storage of the admin ("Settings -> Credentials")
-     * instead of the instance configuration and restarts the instance when the credential is changed or deleted
+     * instead of the instance configuration. The credential is watched before it is read, so the instance restarts
+     * when it is changed, deleted or - if it is missing at the start - created.
      *
      * @param id ID of the credential, e.g. `system.credentials.broker`
      * @returns false if the credential cannot be used - the error is logged
      */
     private async useCredential(id: string): Promise<boolean> {
+        await this.watchCredential(id);
         try {
             const credential = await Credentials.getCredentials<Credentials.LoginPasswordCredentials>(this, id);
-            this.unsubscribeCredential = await Credentials.subscribeCredentials(this, id, (_id, changed) => {
-                this.log.info(`The credential "${id}" was ${changed ? 'changed' : 'deleted'} - restarting`);
-                this.restart();
-            });
             if (typeof credential.values.login !== 'string' || typeof credential.values.password !== 'string') {
                 this.log.error(
                     `The credential "${id}" has no login and password. Select a credential with login and password`,
@@ -854,6 +851,35 @@ class MqttClient extends Adapter {
         }
     }
 
+    /**
+     * Restarts the instance when the credential is changed, deleted or created
+     *
+     * @param id ID of the credential
+     */
+    private async watchCredential(id: string): Promise<void> {
+        try {
+            const unsubscribe = await Credentials.subscribeCredentials(this, id, (_id, changed) => {
+                this.log.info(`The credential "${id}" was ${changed ? 'changed' : 'deleted'} - restarting`);
+                this.restart();
+            });
+            if (this.adapterFinished) {
+                // onUnload ran while subscribing and could not stop this subscription
+                await unsubscribe();
+                return;
+            }
+            this.unsubscribeCredential = unsubscribe;
+        } catch (e) {
+            this.log.warn(
+                `Cannot watch the credential "${id}", the instance does not restart when it changes: ${(e as Error).message.replace(/\.+$/, '')}`,
+            );
+        }
+    }
+
+    /**
+     * Is called when the adapter shuts down - callback has to be called under any circumstances!
+     *
+     * @param callback
+     */
     private onUnload(callback: () => void): void {
         if (this.unsubscribeCredential) {
             this.unsubscribeCredential().catch(() => {});
