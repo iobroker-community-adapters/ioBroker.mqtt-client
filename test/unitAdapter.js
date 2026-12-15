@@ -786,6 +786,42 @@ describe('mqtt-client adapter', function () {
             open();
             await sleep(100);
             assert.deepStrictEqual(unsubscribed, [CRED]);
+            // the credential is missing - after the unload it is not read anymore, so no error is logged
+            assert.ok(!hasLog(adapter, 'error', 'Cannot read the credential'), 'no error after unload');
+        });
+
+        it('warns when the credential cannot be watched and still uses it', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = createAdapter({
+                    config: { host: '127.0.0.1', port: authBroker.port, credentialId: CRED },
+                });
+                adapters.push(adapter);
+                adapter.objects[CRED] = {
+                    ...credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }),
+                    _id: CRED,
+                };
+                const subscribe = adapter.subscribeForeignObjectsAsync.bind(adapter);
+                adapter.subscribeForeignObjectsAsync = async id => {
+                    if (id === CRED) {
+                        throw new Error('no connection');
+                    }
+                    return subscribe(id);
+                };
+                adapter.emit('ready');
+                await waitFor(() => authBroker.connects.length === 1, 'login with the credential');
+                assert.deepStrictEqual(authBroker.connects, [{ username: 'cred-user', password: 'cred-pass' }]);
+                assert.ok(
+                    hasLog(
+                        adapter,
+                        'warn',
+                        `Cannot watch the credential "${CRED}", a change may not restart the instance: no connection`,
+                    ),
+                );
+                await adapter.testUnload();
+            } finally {
+                await authBroker.stop();
+            }
         });
 
         it('does not connect when the credential is a key without login and password', async () => {
