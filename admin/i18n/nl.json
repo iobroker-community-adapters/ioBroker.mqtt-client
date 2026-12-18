@@ -1,4 +1,6 @@
 {
+    "credential": "Inloggegevens",
+    "credential_help": "Login uit het centrale beheer van inloggegevens (admin \"instellingen -> Inloggegevens\"). Als er een is geselecteerd, worden de gebruikersnaam en het wachtwoord van deze instantie niet gebruikt",
     "(without prefix)": "(zonder voorvoegsel)",
     "Client ID": "klant identificatie",
     "Custom options": "Aangepaste opties",

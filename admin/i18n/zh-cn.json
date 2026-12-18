@@ -1,4 +1,6 @@
 {
+    "credential": "凭据",
+    "credential_help": "来自中央凭据存储的登录信息（admin \"设置 -> 凭据\"）。如果已选择，则不使用此实例的用户名和密码",
     "(without prefix)": "（无前缀）",
     "Client ID": "客户编号",
     "Custom options": "自定义选项",

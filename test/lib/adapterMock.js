@@ -35,6 +35,8 @@ class AdapterMock extends EventEmitter {
         this.sentMessages = [];
         /** @type {{ reason?: string, exitCode?: number } | null} */
         this.terminated = null;
+        /** number of calls of restart() */
+        this.testRestarts = 0;
 
         this.subscribedStates = new Set();
         /** @type {RegExp[]} */
@@ -161,6 +163,23 @@ class AdapterMock extends EventEmitter {
     subscribeForeignObjectsAsync() {
         this.objectsSubscribed = true;
         return Promise.resolve();
+    }
+
+    unsubscribeForeignObjectsAsync() {
+        return Promise.resolve();
+    }
+
+    /**
+     * The "encrypted" values of the tests are the plain text with the prefix "enc:"
+     *
+     * @param {string} value
+     */
+    decrypt(value) {
+        return value.startsWith('enc:') ? value.slice(4) : value;
+    }
+
+    restart() {
+        this.testRestarts++;
     }
 
     storeObject(id, obj) {

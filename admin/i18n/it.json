@@ -1,4 +1,6 @@
 {
+    "credential": "Credenziali",
+    "credential_help": "Login dall'archivio centrale delle credenziali (admin \"impostazioni -> Credenziali\"). Se ne viene selezionato uno, il nome utente e la password di questa istanza non vengono utilizzati",
     "(without prefix)": "(senza prefisso)",
     "Client ID": "Identificativo cliente",
     "Custom options": "Opzioni personalizzate",

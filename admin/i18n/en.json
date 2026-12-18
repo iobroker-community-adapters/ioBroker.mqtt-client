@@ -1,4 +1,6 @@
 {
+    "credential": "Credential",
+    "credential_help": "Login of the central credential storage (admin \"Settings -> Credentials\"). If one is selected, user name and password of this instance are not used",
     "(without prefix)": "(without prefix)",
     "Client ID": "Client ID",
     "Custom options": "Custom options",

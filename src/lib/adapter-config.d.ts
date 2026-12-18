@@ -14,6 +14,11 @@ declare global {
             ssl: boolean;
             rejectUnauthorized: boolean;
             clientId: string;
+            /**
+             * ID of a credential of the central credential storage (admin "Settings -> Credentials"), e.g.
+             * `system.credentials.broker`. If set, its login and password are used instead of `username` and `password`
+             */
+            credentialId: string;
             username: string;
             /** stored encrypted (`encryptedNative`) */
             password: string;

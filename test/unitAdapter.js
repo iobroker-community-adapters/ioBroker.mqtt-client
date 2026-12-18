@@ -6,18 +6,21 @@
 // Set MQTT_CLIENT_TEST_LOG=1 to see the log of the adapter.
 
 const assert = require('node:assert');
+const path = require('node:path');
 const AdapterMock = require('./lib/adapterMock');
 const TestBroker = require('./lib/testBroker');
 const TestClient = require('./lib/testClient');
 const { waitFor, sleep } = require('./lib/waitFor');
 
-// replace @iobroker/adapter-core before the adapter is loaded
+// replace @iobroker/adapter-core before the adapter is loaded. The credential storage is the real module of
+// adapter-core: it only uses getForeignObjectAsync, decrypt, the objectChange event and (un)subscribeForeignObjectsAsync
 const adapterCorePath = require.resolve('@iobroker/adapter-core');
+const Credentials = require(path.join(path.dirname(adapterCorePath), 'credentials.js'));
 require.cache[adapterCorePath] = {
     id: adapterCorePath,
     filename: adapterCorePath,
     loaded: true,
-    exports: { Adapter: AdapterMock },
+    exports: { Adapter: AdapterMock, Credentials },
 };
 /** @type {(options: { config?: Partial<ioBroker.AdapterConfig> }) => AdapterMock} */
 const createAdapter = require('../build/main.js');
@@ -635,6 +638,208 @@ describe('mqtt-client adapter', function () {
                 }
             });
         }
+    });
+
+    describe('credential storage of the admin', () => {
+        const CRED = 'system.credentials.broker';
+
+        /**
+         * @param {Record<string, unknown>} values
+         * @param {string} [type]
+         */
+        function credentialObject(values, type = 'login') {
+            return {
+                type: 'config',
+                common: { name: 'broker' },
+                native: { type, version: 1, encryptedFields: ['password'], ...values },
+            };
+        }
+
+        /** A broker that accepts only "cred-user" / "cred-pass" and records all logins */
+        async function startAuthBroker() {
+            const authBroker = await TestBroker.start();
+            authBroker.connects = [];
+            authBroker.aedes.authenticate = (client, username, password, callback) => {
+                authBroker.connects.push({ username, password: password?.toString() });
+                callback(null, username === 'cred-user' && password?.toString() === 'cred-pass');
+            };
+            return authBroker;
+        }
+
+        it('uses login and password of the credential instead of the instance fields', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = await startAdapter(
+                    { credentialId: CRED, username: 'old-user', password: 'old-pass' },
+                    { [CRED]: credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }) },
+                    authBroker,
+                );
+                assert.deepStrictEqual(authBroker.connects, [{ username: 'cred-user', password: 'cred-pass' }]);
+                assert.ok(!adapter.logs.some(l => l.message.includes('cred-pass')), 'the password must not be logged');
+                await adapter.testUnload();
+            } finally {
+                await authBroker.stop();
+            }
+        });
+
+        it('restarts when the credential is changed or deleted', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = await startAdapter(
+                    { credentialId: CRED },
+                    { [CRED]: credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }) },
+                    authBroker,
+                );
+                adapter.testSetObject(CRED, credentialObject({ login: 'cred-user', password: 'enc:new' }));
+                await waitFor(() => adapter.testRestarts === 1, 'restart after a change');
+                adapter.testDeleteObject(CRED);
+                await waitFor(() => adapter.testRestarts === 2, 'restart after deleting');
+                assert.ok(hasLog(adapter, 'info', `The credential "${CRED}" was deleted - restarting`));
+                await adapter.testUnload();
+            } finally {
+                await authBroker.stop();
+            }
+        });
+
+        it('does not connect with the instance fields when the credential does not exist', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = createAdapter({
+                    config: { host: '127.0.0.1', port: authBroker.port, credentialId: CRED, username: 'u', password: 'p' },
+                });
+                adapters.push(adapter);
+                adapter.emit('ready');
+                await waitFor(() => adapter.objectsSubscribed, 'object subscription');
+                await waitFor(() => hasLog(adapter, 'error', `Cannot read the credential "${CRED}": `), 'error');
+                await sleep(300);
+                assert.deepStrictEqual(authBroker.connects, []);
+                assert.ok(!hasLog(adapter, 'error', '..'), 'no double dot in the error');
+            } finally {
+                await authBroker.stop();
+            }
+        });
+
+        it('restarts when a credential which is missing at the start is created', async () => {
+            const adapter = createAdapter({ config: { host: '', credentialId: CRED } });
+            adapters.push(adapter);
+            adapter.emit('ready');
+            await waitFor(() => hasLog(adapter, 'error', `Cannot read the credential "${CRED}": `), 'error');
+            adapter.testSetObject(CRED, credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }));
+            await waitFor(() => adapter.testRestarts === 1, 'restart after creating the credential');
+            assert.ok(hasLog(adapter, 'info', `The credential "${CRED}" was changed - restarting`));
+        });
+
+        it('does not connect and stops watching when unloaded while the credential is read', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = createAdapter({
+                    config: { host: '127.0.0.1', port: authBroker.port, credentialId: CRED },
+                });
+                adapters.push(adapter);
+                adapter.objects[CRED] = {
+                    ...credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }),
+                    _id: CRED,
+                };
+                let open = () => {};
+                const gate = new Promise(resolve => (open = resolve));
+                const getForeignObjectAsync = adapter.getForeignObjectAsync.bind(adapter);
+                adapter.getForeignObjectAsync = async id => {
+                    if (id === CRED) {
+                        await gate;
+                    }
+                    return getForeignObjectAsync(id);
+                };
+                const unsubscribed = [];
+                adapter.unsubscribeForeignObjectsAsync = async id => {
+                    unsubscribed.push(id);
+                };
+                adapter.emit('ready');
+                await waitFor(() => adapter.objectsSubscribed, 'credential subscription');
+                assert.ok(await adapter.testUnload());
+                open();
+                await sleep(300);
+                assert.deepStrictEqual(unsubscribed, [CRED]);
+                assert.deepStrictEqual(authBroker.connects, []);
+            } finally {
+                await authBroker.stop();
+            }
+        });
+
+        it('stops a credential subscription which ends after unload', async () => {
+            const adapter = createAdapter({ config: { host: '', credentialId: CRED } });
+            adapters.push(adapter);
+            let open = () => {};
+            const gate = new Promise(resolve => (open = resolve));
+            const subscribe = adapter.subscribeForeignObjectsAsync.bind(adapter);
+            adapter.subscribeForeignObjectsAsync = async id => {
+                if (id === CRED) {
+                    await gate;
+                }
+                return subscribe(id);
+            };
+            const unsubscribed = [];
+            adapter.unsubscribeForeignObjectsAsync = async id => {
+                unsubscribed.push(id);
+            };
+            adapter.emit('ready');
+            assert.ok(await adapter.testUnload());
+            open();
+            await sleep(100);
+            assert.deepStrictEqual(unsubscribed, [CRED]);
+            // the credential is missing - after the unload it is not read anymore, so no error is logged
+            assert.ok(!hasLog(adapter, 'error', 'Cannot read the credential'), 'no error after unload');
+        });
+
+        it('warns when the credential cannot be watched and still uses it', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = createAdapter({
+                    config: { host: '127.0.0.1', port: authBroker.port, credentialId: CRED },
+                });
+                adapters.push(adapter);
+                adapter.objects[CRED] = {
+                    ...credentialObject({ login: 'cred-user', password: 'enc:cred-pass' }),
+                    _id: CRED,
+                };
+                const subscribe = adapter.subscribeForeignObjectsAsync.bind(adapter);
+                adapter.subscribeForeignObjectsAsync = async id => {
+                    if (id === CRED) {
+                        throw new Error('no connection');
+                    }
+                    return subscribe(id);
+                };
+                adapter.emit('ready');
+                await waitFor(() => authBroker.connects.length === 1, 'login with the credential');
+                assert.deepStrictEqual(authBroker.connects, [{ username: 'cred-user', password: 'cred-pass' }]);
+                assert.ok(
+                    hasLog(
+                        adapter,
+                        'warn',
+                        `Cannot watch the credential "${CRED}", a change may not restart the instance: no connection`,
+                    ),
+                );
+                await adapter.testUnload();
+            } finally {
+                await authBroker.stop();
+            }
+        });
+
+        it('does not connect when the credential is a key without login and password', async () => {
+            const authBroker = await startAuthBroker();
+            try {
+                const adapter = createAdapter({
+                    config: { host: '127.0.0.1', port: authBroker.port, credentialId: CRED },
+                });
+                adapter.objects[CRED] = { ...credentialObject({ key: 'enc:abc' }, 'key'), _id: CRED };
+                adapters.push(adapter);
+                adapter.emit('ready');
+                await waitFor(() => hasLog(adapter, 'error', 'has no login and password'), 'error');
+                await sleep(300);
+                assert.deepStrictEqual(authBroker.connects, []);
+            } finally {
+                await authBroker.stop();
+            }
+        });
     });
 
     describe('object changes, e.g. extendObject (#467)', () => {

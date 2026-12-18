@@ -168,7 +168,7 @@
     ],
     "globalDependencies": [
       {
-        "admin": ">=7.7.22"
+        "admin": ">=7.9.0"
       }
     ],
     "plugins": {
@@ -274,6 +274,7 @@
     "ssl": false,
     "rejectUnauthorized": true,
     "clientId": "iobroker-mqtt-client",
+    "credentialId": "",
     "username": "",
     "password": "",
     "onConnectTopic": "",
