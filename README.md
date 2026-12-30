@@ -117,6 +117,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 * (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
 * (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
 
