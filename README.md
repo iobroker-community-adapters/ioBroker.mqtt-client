@@ -157,7 +157,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2025-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2025-2027 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2016-2023 Pmant
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
