@@ -42,12 +42,12 @@ The ```on connect message``` is published to the ```on connect topic``` every ti
 The ```on disconnect message``` is published to the ```on disconnect topic``` when the adapter stops gracefully.
 
 ### last will topic and message
-The ```last will message``` is published to the ```last will topic``` every time the client connects or reconnects to the server.
+The ```last will message``` and the ```last will topic``` are sent to the server every time the client connects or reconnects to the server.
 The Server will store this message and send it to its subscribers when the client disconnects unexpectedly.
 
 ### subscriptions
 Comma separated list of topics that are not covered by existing states.
-Received messages are converted to states within the adapter's namespace (e.g. mqtt.0) and subscribed.
+Received messages are converted to states within the adapter's namespace (e.g. mqtt-client.0) and subscribed.
 You can remove topics after all states have been created.
 
 ### split JSON into states for topics
@@ -108,7 +108,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 
 #### Note
 * when ack is set to true it will overwrite objects ack, see ```as object```
-* to prevent message loops, if both publish and subscribe are enabled ```changes only``` is always on for subscribe
+* to prevent message loops, if both publish and subscribe are enabled and the publish and subscribe prefixes are equal, an unchanged value is not written, as with ```changes only```. With ```as object```, this applies only to objects without ```ts``` and ```lc```: an object with ```ts``` or ```lc``` is written if it is newer than the current state, even with an unchanged value
 
 
 <!--
@@ -120,6 +120,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 - (copilot) Adapter requires node.js >= 22.22.2 now
 * (@Brainbug01) Added: user name and password can be selected from the central credential storage of the admin (`Settings` -> `Credentials`) (#611)
 * (@Brainbug01) Adapter requires admin >= 7.9.0 now (the first version with the credential storage)
+- (@Apollon77) Revised all texts and the translations
 
 ### 4.1.2 (2026-11-30)
 * (@GermanBluefox) Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)

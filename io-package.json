@@ -5,16 +5,16 @@
     "news": {
       "4.1.2": {
         "en": "Version 4.1.1 was not published, because its integration tests failed with js-controller 8. This version contains its changes (`@iobroker/testing` 6.3.4)",
-        "de": "Version 4.1.1 wurde nicht veröffentlicht, da die Integrationstests mit JS-Controller 8 versagten. Diese Version hat Änderungen (`@iobroker /testing` 6.3.4)",
-        "ru": "Версия 4.1.1 не была опубликована из-за неудачных интеграционных тестов js-controller 8. Эта версия содержит изменения (`@iobroker /testing` 6.3.4)",
-        "pt": "A versão 4.1.1 não foi publicada porque o teste de integração falhou com o js-controller 8. Esta versão contém mudanças (`@iobroker /testing` 6.3.4)",
-        "nl": "Versie 4.1.1 is niet gepubliceerd omdat de integratietests met js-controller 8 zijn mislukt. Deze versie bevat de wijzigingen (`@iobroker /testing` 6.3.4)",
-        "fr": "La version 4.1.1 n'a pas été publiée car ses tests d'intégration ont échoué avec js-controller 8. Cette version inclut ses modifications (@iobroker /testing `6.3.4)",
-        "it": "La versione 4.1.1 non è stata pubblicata perché i test sono falliti con js-controller 8. Questa versione è modificata (`@iobroker /testing` 6.3.4)",
-        "es": "La versión 4.1.1 no se publicó porque sus pruebas de integración fallaron con js-controller 8. Esta versión contiene sus cambios (`@iobroker /testing` 6.3.4)",
-        "pl": "Wersja 4.1.1 nie została opublikowana, ponieważ jego testy integracyjne zawiodły z kontrolerem js-8. Ta wersja zawiera swoje zmiany (`@iobroker /testing` 6.3.4)",
-        "uk": "Версія 4.1.1 не була опублікована, оскільки її інтеграційні тести провалилися з js-контролером 8. Ця версія містить свої зміни (`@iobroker /testing` 6.3.4)",
-        "zh-cn": "版本 4.1.1 未发布，因为其集成测试在 js-controller 8 中失败。此版本包含其更改（`@iobroker /testing` 6.3.4）"
+        "de": "Version 4.1.1 wurde nicht veröffentlicht, weil ihre Integrationstests mit js-controller 8 fehlschlugen. Diese Version enthält deren Änderungen (`@iobroker/testing` 6.3.4)",
+        "ru": "Версия 4.1.1 не была опубликована, так как её интеграционные тесты не прошли с js-controller 8. Эта версия содержит её изменения (`@iobroker/testing` 6.3.4)",
+        "pt": "A versão 4.1.1 não foi publicada porque os testes de integração dela falharam com o js-controller 8. Esta versão contém as alterações dela (`@iobroker/testing` 6.3.4)",
+        "nl": "Versie 4.1.1 is niet gepubliceerd, omdat de integratietests ervan mislukten met js-controller 8. Deze versie bevat de wijzigingen ervan (`@iobroker/testing` 6.3.4)",
+        "fr": "La version 4.1.1 n'a pas été publiée, car ses tests d'intégration ont échoué avec js-controller 8. Cette version contient ses modifications (`@iobroker/testing` 6.3.4)",
+        "it": "La versione 4.1.1 non è stata pubblicata perché i suoi test di integrazione non sono riusciti con js-controller 8. Questa versione contiene le sue modifiche (`@iobroker/testing` 6.3.4)",
+        "es": "La versión 4.1.1 no se publicó porque sus pruebas de integración fallaron con js-controller 8. Esta versión contiene sus cambios (`@iobroker/testing` 6.3.4)",
+        "pl": "Wersja 4.1.1 nie została opublikowana, ponieważ jej testy integracyjne nie przeszły z js-controller 8. Ta wersja zawiera jej zmiany (`@iobroker/testing` 6.3.4)",
+        "uk": "Версію 4.1.1 не було опубліковано, оскільки її інтеграційні тести не пройшли з js-controller 8. Ця версія містить її зміни (`@iobroker/testing` 6.3.4)",
+        "zh-cn": "版本 4.1.1 未发布，因为其集成测试在 js-controller 8 下失败。此版本包含其更改（`@iobroker/testing` 6.3.4）"
       },
       "4.1.1": {
         "en": "The broker port (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)",
@@ -98,28 +98,28 @@
     "titleLang": {
       "en": "MQTT client",
       "de": "MQTT-Client",
-      "ru": "MQTT Клиент",
+      "ru": "MQTT-клиент",
       "pt": "Cliente MQTT",
-      "nl": "MQTT-klant",
+      "nl": "MQTT-client",
       "fr": "Client MQTT",
       "it": "Client MQTT",
       "es": "Cliente MQTT",
       "pl": "Klient MQTT",
       "uk": "Клієнт MQTT",
-      "zh-cn": "MQTT客户端"
+      "zh-cn": "MQTT 客户端"
     },
     "desc": {
       "en": "Syncing with MQTT Brokers",
       "de": "Synchronisierung mit MQTT-Brokern",
       "ru": "Синхронизация с брокерами MQTT",
-      "pt": "Sincronização com corretores da MQTT",
-      "nl": "Synchroniseren met MQTT-makelaars",
-      "fr": "Synchronisation avec les courtiers MQTT",
+      "pt": "Sincronização com brokers MQTT",
+      "nl": "Synchroniseren met MQTT-brokers",
+      "fr": "Synchronisation avec les brokers MQTT",
       "it": "Sincronizzazione con i broker MQTT",
-      "es": "Sincronización con intermediarios MQTT",
+      "es": "Sincronización con brokers MQTT",
       "pl": "Synchronizacja z brokerami MQTT",
-      "uk": "Синхронізація з MQTT Brokers",
-      "zh-cn": "与MQTT经纪人同步"
+      "uk": "Синхронізація з брокерами MQTT",
+      "zh-cn": "与 MQTT Broker 同步"
     },
     "authors": [
       "mcm1957 <mcm57@gmx.at>",
