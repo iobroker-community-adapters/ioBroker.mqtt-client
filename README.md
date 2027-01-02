@@ -108,7 +108,7 @@ If two state-IDs derive to the same topic (e.g. `a#b` and `a+b`), a warning is l
 
 #### Note
 * when ack is set to true it will overwrite objects ack, see ```as object```
-* to prevent message loops, if both publish and subscribe are enabled and the publish and subscribe prefixes are equal, ```changes only``` is always on for subscribe
+* to prevent message loops, if both publish and subscribe are enabled and the publish and subscribe prefixes are equal, an unchanged value is not written, as with ```changes only```. With ```as object```, this applies only to objects without ```ts``` and ```lc```: an object with ```ts``` or ```lc``` is written if it is newer than the current state, even with an unchanged value
 
 
 <!--
