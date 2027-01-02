@@ -8,10 +8,7 @@
     "MQTT 3.1 allows at most 23 characters": "MQTT 3.1 staat maximaal 23 tekens toe",
     "MQTT Version": "MQTT-versie",
     "MQTT topic filters with + and #, e.g. zigbee2mqtt/+. A JSON object becomes a channel with one state per value. Written values are sent to <topic>/set.": "MQTT-topicfilters met + en #, bijv. zigbee2mqtt/+. Een JSON-object wordt een kanaal met één state per waarde. Geschreven waarden worden naar <topic>/set gestuurd.",
-    "MQTT-client adapter settings": "MQTT-client adapterinstellingen",
-    "Prefix for topics": "Voorvoegsel voor onderwerpen",
     "QoS": "QoS",
-    "Server settings": "Server instellingen",
     "Split JSON into states for topics": "JSON opsplitsen in states voor topics",
     "Topic must not end with /": "Onderwerp mag niet eindigen op /",
     "Topic must not start with /": "Onderwerp mag niet beginnen met /",
@@ -23,8 +20,6 @@
     "host": "gastheer",
     "last will message": "last will message",
     "last will topic": "last will topic",
-    "must be unique": "moet uniek zijn",
-    "note": "MQTT-clientinstellingen moeten voor elke status afzonderlijk worden uitgevoerd",
     "on connect message": "bij verbinden bericht",
     "on connect topic": "bij connect topic",
     "on disconnect message": "bericht verzonden bij loskoppelen",
@@ -37,6 +32,5 @@
     "rejectUnauthorized": "Ondertekende certificaten afdwingen",
     "retain": "retain",
     "ssl": "SSL",
-    "username": "gebruikersnaam",
-    "without prefix": "zonder voorvoegsel"
+    "username": "gebruikersnaam"
 }

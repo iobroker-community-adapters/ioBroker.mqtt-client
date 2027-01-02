@@ -8,10 +8,7 @@
     "MQTT 3.1 allows at most 23 characters": "MQTT 3.1 最多允许 23 个字符",
     "MQTT Version": "MQTT版本",
     "MQTT topic filters with + and #, e.g. zigbee2mqtt/+. A JSON object becomes a channel with one state per value. Written values are sent to <topic>/set.": "带有 + 和 # 的 MQTT 主题过滤器，例如 zigbee2mqtt/+。JSON 对象会变成一个通道，每个值一个状态。写入的值会发送到 <topic>/set。",
-    "MQTT-client adapter settings": "MQTT客户端适配器设置",
-    "Prefix for topics": "主题前缀",
     "QoS": "QoS",
-    "Server settings": "服务器设定",
     "Split JSON into states for topics": "将这些主题的 JSON 拆分为状态",
     "Topic must not end with /": "主题不得以 / 结尾",
     "Topic must not start with /": "主题不得以 / 开头",
@@ -23,8 +20,6 @@
     "host": "MQTT经纪人IP",
     "last will message": "最后的消息",
     "last will topic": "最后遗嘱主题",
-    "must be unique": "必须是唯一的",
-    "note": "必须为每个状态分别完成MQTT客户端设置",
     "on connect message": "在连接消息",
     "on connect topic": "关于连接主题",
     "on disconnect message": "断开连接时发送的消息",
@@ -37,6 +32,5 @@
     "rejectUnauthorized": "强制执行签名证书",
     "retain": "retain",
     "ssl": "SSL协议",
-    "username": "用户名",
-    "without prefix": "无前缀"
+    "username": "用户名"
 }

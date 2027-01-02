@@ -8,10 +8,7 @@
     "MQTT 3.1 allows at most 23 characters": "MQTT 3.1 дозволяє не більше 23 символів",
     "MQTT Version": "Версія MQTT",
     "MQTT topic filters with + and #, e.g. zigbee2mqtt/+. A JSON object becomes a channel with one state per value. Written values are sent to <topic>/set.": "Фільтри топіків MQTT з + і #, наприклад zigbee2mqtt/+. JSON-об'єкт стає каналом з окремим станом для кожного значення. Записані значення надсилаються до <topic>/set.",
-    "MQTT-client adapter settings": "Налаштування адаптера MQTT-клієнта",
-    "Prefix for topics": "Префікс для тем",
     "QoS": "QoS",
-    "Server settings": "Налаштування сервера",
     "Split JSON into states for topics": "Розбивати JSON на стани для топіків",
     "Topic must not end with /": "Тема не повинна закінчуватися на /",
     "Topic must not start with /": "Тема не повинна починатися з /",
@@ -23,8 +20,6 @@
     "host": "IP брокера MQTT",
     "last will message": "Останнє повідомлення",
     "last will topic": "Остання буде тема",
-    "must be unique": "має бути унікальним",
-    "note": "Налаштування MQTT-клієнта необхідно робити для кожного стану окремо",
     "on connect message": "Повідомлення про підключення",
     "on connect topic": "По темі підключення",
     "on disconnect message": "повідомлення, надіслане під час відключення",
@@ -37,6 +32,5 @@
     "rejectUnauthorized": "Примусове виконання підписаних сертифікатів",
     "retain": "зберегти",
     "ssl": "SSL",
-    "username": "Ім'я користувача",
-    "without prefix": "без префікса"
+    "username": "Ім'я користувача"
 }
